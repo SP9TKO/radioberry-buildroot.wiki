@@ -1,5 +1,3 @@
-# Project Schedule
-
 I am doing this project alone, as SP9TKO. I plan three sprints, about 15 hours each and 45 hours in total. Sprint 0 is for the proposal, wiki, and tasks.
 
 For the course project, I will use the public Radioberry gateware and its matching driver.
