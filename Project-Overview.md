@@ -6,9 +6,9 @@ The goal is to build a dedicated Linux system for RadioBerry V2.0 on Raspberry P
 
 SDR stands for software-defined radio. The FPGA on the RadioBerry board sends digital samples to the Pi. The SDR application processes the samples, displays the radio spectrum, and plays audio.
 
-RadioBerry software is usually installed on Raspberry Pi OS. In this project, the driver and applications will be included in the Linux image built with Buildroot.
+## Project Goals and Motivation
 
-## Main goals
+The aim is to run the radio without installing drivers and applications by hand.
 
 - Build separate images for Pi 4 and Pi 5.
 - Use the Pi display to switch between two SDR applications. Only one application will use the radio at a time.
@@ -17,7 +17,7 @@ RadioBerry software is usually installed on Raspberry Pi OS. In this project, th
 
 The course demonstration will focus on reception. Transmission will not be tested. On each Pi, both applications must work with the same public RadioBerry gateware and driver.
 
-## Hardware setup
+### Hardware setup
 
 ```mermaid
 flowchart TD
@@ -31,17 +31,18 @@ flowchart TD
     PI -->|"Power from the 40-pin header"| PANEL
     PI -->|"USB"| AUDIO["USB audio output"]
     INPUT["Keyboard or mouse"] -->|"USB"| PI
+    HOST["Development PC"] <-->|"SSH over Ethernet"| PI
 ```
 
-Only one Pi and one display will be used at a time. The initial setup uses HDMI for video and USB for touch input and audio. The display and audio devices will be recorded in Sprint 1.
+Only one Pi and one display will be used at a time. The initial setup uses HDMI for video and USB for touch input and audio. The first boot tests will use SSH over Ethernet.
 
 The official [Raspberry Pi Touch Display 2](https://www.raspberrypi.com/documentation/accessories/touch-display-2.html) is an optional alternative for Pi 5. Its DSI connector carries video and touch data. Power comes from the 40-pin header. With the RadioBerry board fitted, cable clearance and access to the power pins will be checked before testing. Support may be added in Sprint 3 if time permits, or after the course.
 
-### RadioBerry connections on the 40-pin header
+#### RadioBerry connections on the 40-pin header
 
 The FPGA gateware is loaded through GPIO pins. SPI0 is used to send radio commands and read status. Received samples are transferred over separate GPIO lines. The Pi 4 driver reads eight bits at a time. On Pi 5, the RP1 chip uses programmable I/O (PIO) to read four bits at a time.
 
-The table lists the power and ground pins and the signals used for setup and reception. Header pins are physical positions on the connector. GPIO numbers are used in software. Both lists follow the signal order shown.
+Header pins are physical positions on the connector. GPIO numbers are used in software. Both lists follow the signal order shown.
 
 | Function | Signals | GPIO numbers | Header pins |
 | --- | --- | --- | --- |
@@ -57,7 +58,7 @@ The table lists the power and ground pins and the signals used for setup and rec
 
 On Pi 4, GPIO 13 is used first to load the FPGA and then to receive data bit D2. The header also provides I²C on pins 3 and 5 (GPIO 2 and 3). The [official RadioBerry pinout](https://github.com/pa3gsb/Radioberry-2.x/wiki/GPIO-RPI---Radioberry) shows all 40 pins for both layouts.
 
-## Software setup
+### Software setup
 
 ```mermaid
 flowchart TD
@@ -76,7 +77,7 @@ An FPGA is a programmable chip. Depending on the board variant, RadioBerry uses 
 
 Linux radio support includes the kernel driver, the device tree overlay, and the required radio services.
 
-### Device tree overlays
+#### Device tree overlays
 
 The RadioBerry project provides a separate device tree source file for each driver. Both files are named `radioberry.dts`, but their contents differ.
 
@@ -87,41 +88,42 @@ For each image, the matching source file will be compiled into `radioberry.dtbo`
 
 # Target Build System
 
-[Buildroot](https://buildroot.org/) will run in [Docker](https://docs.docker.com/build/) on the host computer. Board configurations and RadioBerry packages will be kept in a `BR2_EXTERNAL` tree. Software versions will be fixed for each working image. Updates will be tested before they are included.
+[Buildroot](https://buildroot.org/) runs in [Docker](https://docs.docker.com/build/) on the host computer. Board configurations are kept in a `BR2_EXTERNAL` tree. RadioBerry packages will be added there. Software versions will be fixed for each working image. Updates will be tested before they are included.
 
 # Hardware Platform
 
-The project will use the author's Raspberry Pi 4, Raspberry Pi 5, and two RadioBerry V2.0 clones with different FPGAs.
+Both Raspberry Pi boards are supplied by the author. Each has 8 GB of RAM and a RadioBerry V2.0 clone on the 40-pin header. The RadioBerry on the Pi 4 uses a 10CL016 FPGA. The one on the Pi 5 uses a 10CL025.
 
-Each setup also needs a microSD card, power supply, antenna, display, input devices, and audio output.
-
-The base images will be built from the upstream Buildroot configurations for [Pi 4](https://github.com/buildroot/buildroot/blob/master/configs/raspberrypi4_64_defconfig) and [Pi 5](https://github.com/buildroot/buildroot/blob/master/configs/raspberrypi5_defconfig). The kernel, driver, device tree overlay, and matching gateware will be tested together on each Pi model.
+The images use the upstream Buildroot configurations for [Pi 4](https://github.com/buildroot/buildroot/blob/master/configs/raspberrypi4_64_defconfig) and [Pi 5](https://github.com/buildroot/buildroot/blob/master/configs/raspberrypi5_defconfig) as starting points. The kernel, driver, device tree overlay, and matching gateware will be tested together on each Pi model.
 
 The [course hardware guide](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms) points to the Buildroot examples. The [Raspberry Pi example](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Support) defaults to Pi 3.
 
-Driver support will be checked early in Sprint 1.
+Both base images passed local checks. Boot tests on the boards are still pending.
 
-- **Pi 4** — The [RadioBerry software release for Pi 4](https://github.com/pa3gsb/Radioberry-2.x/releases/tag/radioberry) is marked as deprecated. The driver will be checked against the selected kernel.
-- **Pi 5** — The selected kernel must support RP1 PIO, as required by the [RadioBerry installer for Pi 5](https://github.com/pa3gsb/Radioberry-2.x/blob/master/SBC/rpi-5/releases/dev/radioberry_install.sh).
+- **Pi 4** — The [RadioBerry software release for Pi 4](https://github.com/pa3gsb/Radioberry-2.x/releases/tag/radioberry) is marked as deprecated. The driver still needs to be tested on the board.
+- **Pi 5** — The kernel includes RP1 PIO support (`CONFIG_RP1_PIO=m`), as required by the [RadioBerry installer for Pi 5](https://github.com/pa3gsb/Radioberry-2.x/blob/master/SBC/rpi-5/releases/dev/radioberry_install.sh).
 
 # Open Source Projects Used
 
 - [Buildroot](https://buildroot.org/) builds the images, and [Docker](https://docs.docker.com/build/) provides the build environment.
+- [Raspberry Pi Linux](https://github.com/raspberrypi/linux) and [firmware](https://github.com/raspberrypi/firmware) support both boards. [Dropbear](https://github.com/mkj/dropbear) provides SSH access.
 - [RadioBerry 2.x](https://github.com/pa3gsb/Radioberry-2.x) provides the public gateware, driver, and radio service.
 - [piHPSDR](https://github.com/dl1ycf/pihpsdr) is the first SDR application candidate. It includes the [WDSP signal processing library](https://github.com/dl1ycf/pihpsdr/tree/master/wdsp).
 - [SDRberry](https://github.com/paulh002/sdrberry) is the second candidate. It uses [SoapySDR](https://github.com/pothosware/SoapySDR) and [SoapyRadioberry](https://github.com/paulh002/SoapyRadioberry) to access the radio.
 
-SoapyRadioberry includes custom gateware. On Pi 5, the [SDRberry installer](https://github.com/paulh002/sdrberry/blob/master/install/install.sh) also uses an older GPIO driver from a separate fork of RadioBerry 2.x. Compatibility with the selected driver and gateware will be reviewed in Sprint 1 and tested on hardware in Sprint 2. If SDRberry requires a different driver or gateware, another application will be selected.
+SoapyRadioberry includes custom gateware and is incompatible with the Pi 4 driver. On Pi 5, the [SDRberry installer](https://github.com/paulh002/sdrberry/blob/master/install/install.sh) uses an older GPIO driver. Access through [SoapyHPSDR](https://github.com/paulh002/SoapyHPSDR) still needs testing. If SDRberry requires a different driver or gateware, another application will be selected.
 
 # Previously Discussed Content
 
-Buildroot will cross-compile the kernel and applications. Linux drivers and startup scripts will set up the radio and start its services. Changes will be tracked in Git. The driver and applications will be checked using debugging methods from the course.
+Buildroot will cross-compile the kernel and applications. Linux drivers and startup scripts will set up the radio and start its services. Changes will be tracked in Git. The [course hardware guide](https://github.com/cu-ecen-aeld/buildroot-assignments-base/wiki/Raspberry-Pi-Hardware-Hints) covers SPI and device tree checks. Kernel messages will be checked with `dmesg` over SSH.
 
 No source code from previous assignments will be copied.
 
 # New Content
 
-New work includes setting up Docker, loading the FPGA gateware, transferring radio samples, and switching applications from the Pi display. The applications use existing digital signal processing (DSP) libraries to process the samples and calculate the spectrum using a fast Fourier transform (FFT).
+**Course topics beyond the assignments** — Each image will include the RadioBerry device tree overlay and boot settings for its Pi model.
+
+**New topics** — FPGA gateware will be loaded, radio samples will be received over GPIO or RP1 PIO, and applications will be switched from the Pi display. The applications use existing digital signal processing (DSP) libraries to process the samples and calculate the spectrum using a fast Fourier transform (FFT).
 
 Image size, RAM use, and boot time will be measured in Sprint 2. The measurements will be repeated after optimization in Sprint 3.
 
@@ -135,14 +137,14 @@ This project is not being submitted for another course. No material from other c
 
 The build system and project source code will be kept in [SP9TKO/radioberry-buildroot](https://github.com/SP9TKO/radioberry-buildroot).
 
-- The build system includes the `BR2_EXTERNAL` tree, board configurations, packages, Dockerfiles, and build scripts.
-- The project code will include the application switcher and scripts. Any tuning application developed for the project will also be kept here.
-- Build instructions and test notes will be kept in the same repository.
+- The build script is `build.sh`. Board configurations are kept in `external/configs/` in the `BR2_EXTERNAL` tree.
+- The project code will include the application switcher and scripts.
+- Build instructions are in `README.md`, tests in `tests/`, and test notes in `docs/`. The Sprint 1 files are still local.
 
-Upstream radio software will come from the repositories linked above. The [wiki](https://github.com/SP9TKO/radioberry-buildroot/wiki) contains the project overview and schedule. Tasks will be tracked in [GitHub Issues](https://github.com/SP9TKO/radioberry-buildroot/issues). Links to the separate planning repository and GitHub Project will be added when available.
+Upstream radio software will come from the repositories linked above. The [wiki](https://github.com/SP9TKO/radioberry-buildroot/wiki) contains the project overview and schedule. Tasks will be tracked in [GitHub Issues](https://github.com/SP9TKO/radioberry-buildroot/issues).
 
 # Schedule Page
 
-The [Project Schedule](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Schedule) covers Sprint 0 for planning and three implementation sprints of about 15 hours each.
+The [Project Schedule](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Schedule) covers Sprint 0 for planning and three implementation sprints.
 
 **Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9TKO)) is responsible for all tasks. Each issue will include a Definition of Done (DoD) and list any blockers. Test results will be added before the issue is closed.
