@@ -8,12 +8,11 @@ The goal is to build a bootable microSD card image for each Pi model with one co
 
 ## Main goals
 
-- Build separate images for Pi 4 and Pi 5.
 - Use the Pi display to switch between two SDR applications. Only one application will use the radio at a time.
 - Reduce image size, RAM use, and boot time.
 - Verify that the system runs on a Raspberry Pi with 1 GB of RAM and no swap.
 
-The course demonstration will focus on reception and use an HDMI display with USB touch input. Support for the official Raspberry Pi Touch Display 2 on Pi 5 may be added in Sprint 3 if time permits, or after the course.
+The course demonstration will focus on reception and use an HDMI display with USB touch input. Support for the official Raspberry Pi Touch Display 2 on Pi 5 may be added in Sprint 3.
 
 New FPGA interfaces are outside the scope of the course project.
 
@@ -25,6 +24,6 @@ New FPGA interfaces are outside the scope of the course project.
 
 ## Current status
 
-Sprint 0 is in progress. The proposal and Sprint 1 tasks are being prepared. Image builds and hardware tests are planned.
+Sprint 1 is in progress. Both base images passed local checks. Boot tests on the Pi 4 and Pi 5 are still pending.
 
 This is a solo final project by **Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9TKO)) for **Linux Embedded System Topics and Projects**.
