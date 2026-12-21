@@ -1,8 +1,8 @@
 # Project Schedule
 
-**Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9TKO)) is responsible for all tasks.
+All tasks are assigned to **Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9TKO)).
 
-The [Project Overview](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Overview) describes the hardware and software. On each Pi, both SDR applications must work with the same public RadioBerry gateware and driver.
+[Project Overview](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Overview) · [GitHub Issues](https://github.com/SP9TKO/radioberry-buildroot/issues)
 
 ## Sprint plan
 
@@ -10,62 +10,67 @@ The [Project Overview](https://github.com/SP9TKO/radioberry-buildroot/wiki/Proje
 
 | Sprint | Main work | Status |
 | --- | --- | --- |
-| 0 | Prepare the wiki and tasks | ✔️ |
-| 1 | Build and boot images for Pi 4 and Pi 5 | ➕ |
-| 2 | Get the radio and two SDR applications working | ❌ |
-| 3 | Optimize the system and add application switching | ❌ |
+| 0 | Project proposal and schedule | ✔️ |
+| 1 | Linux images, boot and RadioBerry drivers | ✔️ |
+| 2 | Radio service, reception and measurements | ➕ |
+| 3 | Application switching and optimization | ❌ |
 
 ### Blockers
 
-- [01_5](#01_5) — RadioBerry integration depends on [boot tests on both boards](#01_4).
-- [02_3](#02_3) — The toolchain lacks [the Fortran library required by SDRberry](https://github.com/paulh002/sdrberry/blob/dc93f16e988fcfdac898d993b2165f196c30cd9b/CMakeLists.txt#L15-L35). [SoapyRadioberry](https://github.com/paulh002/SoapyRadioberry) is also incompatible with the Pi 4 driver.
+- [02_3](#02_3) — The [Fortran library required by SDRberry](https://github.com/paulh002/sdrberry/blob/dc93f16e988fcfdac898d993b2165f196c30cd9b/CMakeLists.txt#L15-L35) is missing from the toolchain. The [direct RadioBerry plug-in](https://github.com/paulh002/SoapyRadioberry) is also incompatible with the Pi 4 driver. Access through the radio service will be checked.
 
 ## Sprint 1 — Build the system
 
-Both base images were built in Docker and passed local checks. Boot tests on both boards are still pending. The software review is complete, but the display, power supplies, and antenna still need to be confirmed.
+The Sprint 1 changes were saved in commit [6477cb0](https://github.com/SP9TKO/radioberry-buildroot/commit/6477cb02870e0aabfcabbcb62a26d50d329ba791). Both images were built in Docker. Boot, SSH access and FPGA activation were verified on both boards. The hardware checks still open in [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) are listed under [02_5](#02_5).
 
 ### Student Issues
 
-The status below reflects local work. Task IDs link to GitHub issues or to the completion checks below.
-
 | Task | Work | Depends on | Blocks | Status |
 | --- | --- | --- | --- | --- |
-| [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) | Check the hardware and driver support. Select software versions and two SDR applications for testing. | None | [01_2](#01_2), [01_3](#01_3) | ➕ |
-| [01_2](#01_2) | Set up Docker and write a script to build an image with one command. | [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) software review | [01_4](#01_4) | ✔️ |
-| [01_3](#01_3) | Add Buildroot configurations for Pi 4 and Pi 5. | [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) software review | [01_4](#01_4) | ✔️ |
-| [01_4](#01_4) | Build both base images and boot each one on the matching Pi. | [01_2](#01_2), [01_3](#01_3) | [01_5](#01_5) | ➕ |
-| [01_5](#01_5) | Add the RadioBerry driver, matching public gateware, and device tree overlay to each image. | [01_4](#01_4) | [02_1](#02_1) | 🔴 |
+| [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) | Hardware and software review | None | [01_2](#01_2), [01_3](#01_3) | ✔️ |
+| [01_2](#01_2) | Docker build with Linux 6.18.66 | [01_1](#01_1) | [01_4](#01_4) | ✔️ |
+| [01_3](#01_3) | Buildroot configurations for Pi 4 and Pi 5 | [01_1](#01_1) | [01_4](#01_4) | ✔️ |
+| [01_4](#01_4) | Boot and SSH tests on both boards | [01_2](#01_2), [01_3](#01_3) | [01_5](#01_5) | ✔️ |
+| [01_5](#01_5) | RadioBerry driver, gateware and overlay | [01_4](#01_4) | [02_1](#02_1) | ✔️ |
 
 ### Definition of Done (DoD)
 
-- <a name="01_1"></a>**01_1** — The hardware, software versions and any compatibility issues are listed for each Pi.
-- <a name="01_2"></a>**01_2** — One command per board builds the image in Docker and saves a checksum and build log.
-- <a name="01_3"></a>**01_3** — Both Buildroot configurations are saved in the repository and pass `./tests/check.sh`.
-- <a name="01_4"></a>**01_4** — Both boards boot and accept SSH logins over Ethernet. Boot logs are saved.
-- <a name="01_5"></a>**01_5** — Each image includes the correct RadioBerry driver, FPGA gateware and [device tree overlay](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Overview#device-tree-overlays).
+- <a name="01_1"></a>**01_1** — RAM, FPGA type, USB audio devices and software versions are recorded. Driver support and both SDR applications are reviewed.
+- <a name="01_2"></a>**01_2** — Each image is built with one command. A checksum, kernel version and build log are saved.
+- <a name="01_3"></a>**01_3** — Both configurations are saved in the repository and verified with `./tests/check.sh`.
+- <a name="01_4"></a>**01_4** — Both images are booted on the matching Pi. SSH login over Ethernet is verified and the boot logs are saved.
+- <a name="01_5"></a>**01_5** — The driver, gateware and [device tree overlay](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Overview#device-tree-overlays) are installed for each Pi. The device `/dev/radioberry` and FPGA activation are verified.
 
 ## Sprints 2 and 3
 
-- **Sprint 2** — Test both applications separately on each Pi with the same driver and gateware. Check reception, spectrum display, and audio. Record the image size, the time from power-on until the application is ready to use, and RAM use during reception.
+### Sprint 2 — Radio reception
 
-  - <a name="02_1"></a>❌ **02_1** — After [01_5](#01_5), check that the radio service opens `/dev/radioberry` on both boards and responds to discovery.
-  - <a name="02_2"></a>❌ **02_2** — Use the [radio service](#02_1) to check tuning, spectrum display, and USB audio in piHPSDR on both boards.
-  - <a name="02_3"></a>🔴 **02_3** — Repeat the same checks with a second application and the [same service](#02_1). See [Blockers](#blockers).
-  - <a name="02_4"></a>❌ **02_4** — Record the measurements for [piHPSDR](#02_2) and the [second application](#02_3) on each board.
+Both applications will be tested separately on each Pi. The same driver and public FPGA gateware will be used for both applications on that Pi.
 
-- <a name="sprint-3"></a>**Sprint 3** — Switch between applications from the Pi display. Check that the first application releases the radio before the second starts. Reduce image size, boot time, and RAM use, then repeat the Sprint 2 measurements on the same hardware. Verify that the system runs on a Raspberry Pi with 1 GB of RAM and no swap.
+| Task | Definition of Done | Depends on | Status |
+| --- | --- | --- | --- |
+| <a name="02_1"></a>**02_1** | The radio service is started on each Pi. Access to `/dev/radioberry` and HPSDR discovery are verified. Logs are saved. | [01_5](#01_5) | ➕ |
+| <a name="02_2"></a>**02_2** | Tuning, spectrum display and USB audio are tested with piHPSDR on both boards. The radio is released when the application is closed. | [02_1](#02_1), [02_5](#02_5) | ❌ |
+| <a name="02_3"></a>**02_3** | Tuning, spectrum display, USB audio and release of the radio are verified with a second application on both boards. | [02_1](#02_1), [02_5](#02_5), [blockers](#blockers) | 🔴 |
+| <a name="02_4"></a>**02_4** | Image size, RAM use during reception and time from power-on until the application is ready are recorded for each Pi and application. | [02_2](#02_2), [02_3](#02_3) | ❌ |
+| <a name="02_5"></a>**02_5** | The display model, both power supply ratings and the receive antenna are confirmed and recorded. | [01_1](#01_1) | ❌ |
+
+For **02_1**, the service was tested locally on Pi 5. The radio device was opened and an HPSDR discovery reply was received. Automatic startup after a reboot still needs to be checked on the board. The service has not yet been tested on Pi 4.
+
+<a name="sprint-3"></a>
+### Sprint 3 — Application switching and optimization
+
+The SDR application will be selected on the Pi display. The radio must be released before the other application is started. Image size, RAM use and boot time will be reduced. The Sprint 2 measurements will be repeated on the same hardware. Operation with 1 GB of RAM and no swap will be checked.
 
 ### Optional Pi 5 display support
 
-The course demonstration will use HDMI for video and USB for touch input and audio. Support for the official Raspberry Pi Touch Display 2 may be added to the Pi 5 image once the main Sprint 3 tasks are complete.
+HDMI and USB touch input will be used for the course demonstration. The official Raspberry Pi Touch Display 2 may be tested after the main Sprint 3 tasks are completed.
 
-- Check cable clearance and access to the display power pins with the RadioBerry board installed.
-- Boot the Pi 5 with the Touch Display 2 connected and HDMI disconnected. Check that touch input matches the screen orientation and that taps register in the right place near all four corners.
-- Use the touchscreen to tune the radio in each application and switch between them. Check reception and audio after each switch.
-- Record the display model, configuration, and test results.
+- Cable clearance and access to the power pins will be checked with the RadioBerry board fitted.
+- The Pi 5 will be booted with the Touch Display 2 connected and HDMI disconnected. Screen orientation and touch input at all four corners will be checked.
+- Tuning and application switching will be tested on the touchscreen. Reception and audio will be checked after each switch.
+- The display model, settings and results will be recorded.
 
 ## Task updates
 
-Each task will have a [GitHub issue](https://github.com/SP9TKO/radioberry-buildroot/issues) assigned to SP9TKO. Each task ID in the schedule will link to its issue. The issue will include the sprint, status, Definition of Done, dependencies, and any blockers.
-
-Before an issue is closed, the task will be checked against its Definition of Done. The test results and a commit reference will be added to the issue.
+The sprint, Definition of Done, dependencies and blockers are listed in the issue. Before closure, the description is updated and the Definition of Done is checked. Test results, a commit link and any follow-up issue are added in a comment.

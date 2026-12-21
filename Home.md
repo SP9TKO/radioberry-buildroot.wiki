@@ -1,29 +1,32 @@
 # RadioBerry Buildroot
 
-Dedicated Linux for RadioBerry V2.0 on Raspberry Pi 4 and Pi 5.
+A 64-bit Linux image for RadioBerry V2.0 is built with one command for Raspberry Pi 4 or Pi 5. Buildroot is run in Docker on the build PC.
 
-RadioBerry is an amateur radio board that sends digital samples to the Raspberry Pi. A software-defined radio (SDR) application processes the samples, displays the radio spectrum, and plays audio.
+## Sprint 1 results
 
-The goal is to build a bootable microSD card image for each Pi model with one command. Buildroot will run in Docker on the host computer. Each image will include the Linux kernel, the RadioBerry driver, matching public FPGA gateware, and two SDR applications.
+Both images were built and tested on the boards. Boot, SSH access, the RadioBerry driver, the device tree overlay and FPGA activation were verified.
 
-## Main goals
+| Board | Kernel | Driver | FPGA |
+| --- | --- | --- | --- |
+| Pi 4 | `6.18.66-v8` | GPIO 4.02 | 10CL016 |
+| Pi 5 | `6.18.66-v8-16k` | RP1 PIO 5.55 | 10CL025 |
 
-- Use the Pi display to switch between two SDR applications. Only one application will use the radio at a time.
-- Reduce image size, RAM use, and boot time.
-- Verify that the system runs on a Raspberry Pi with 1 GB of RAM and no swap.
+Radio reception, spectrum display and USB audio will be tested in Sprint 2.
 
-The course demonstration will focus on reception and use an HDMI display with USB touch input. Support for the official Raspberry Pi Touch Display 2 on Pi 5 may be added in Sprint 3.
+## Project goals
 
-New FPGA interfaces are outside the scope of the course project.
+- Two software-defined radio (SDR) applications will be tested on each Pi. Only one application will be used at a time.
+- The application will be selected on the Pi display.
+- Image size, RAM use and boot time will be reduced.
+- Operation with 1 GB of RAM and no swap will be checked.
+
+Only reception will be demonstrated. HDMI will be used for video and USB for touch input and audio.
 
 ## Project pages
 
-- [Source repository](https://github.com/SP9TKO/radioberry-buildroot) — README and project files.
-- [Project Overview](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Overview) — project goals, hardware, software, and scope.
-- [Project Schedule](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Schedule) — sprint plan, tasks, and status.
+- [Build and SSH instructions](https://github.com/SP9TKO/radioberry-buildroot#readme)
+- [Project Overview](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Overview)
+- [Project Schedule](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Schedule)
+- [GitHub Issues](https://github.com/SP9TKO/radioberry-buildroot/issues)
 
-## Current status
-
-Sprint 1 is in progress. Both base images passed local checks. Boot tests on the Pi 4 and Pi 5 are still pending.
-
-This is a solo final project by **Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9TKO)) for **Linux Embedded System Topics and Projects**.
+Solo final project by **Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9TKO)) for **Linux Embedded System Topics and Projects**.
