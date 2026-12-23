@@ -112,7 +112,7 @@ Both images were booted on the matching boards. SSH login over Ethernet was veri
 - **Pi 4** — The older [RadioBerry software release for Pi 4](https://github.com/pa3gsb/Radioberry-2.x/releases/tag/radioberry) is marked as deprecated. Driver 4.02 was built with a corrected interrupt handler and tested on the board.
 - **Pi 5** — RP1 PIO was built as a module (`CONFIG_RP1_PIO=m`), as required by the [RadioBerry installer for Pi 5](https://github.com/pa3gsb/Radioberry-2.x/blob/master/SBC/rpi-5/releases/dev/radioberry_install.sh). Driver 5.55 was tested with this module.
 
-Radio reception and audio playback have not been tested on these images. The display, power supply ratings and antenna still need to be confirmed in [02_5](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Schedule#02_5).
+Radio reception and audio playback have not been tested on these images. The display, power supply ratings and antenna still need to be confirmed in [02_5](https://github.com/SP9TKO/radioberry-buildroot/issues/2).
 
 # Open Source Projects Used
 
