@@ -37,13 +37,13 @@ The Sprint 1 changes were saved in commit [6477cb0](https://github.com/SP9TKO/ra
 
 Both applications will be tested separately on each Pi. The same driver and public FPGA gateware will be used for both applications on that Pi.
 
-| Task | Status |
-|---|---|
-| [02_1: RadioBerry service #8](https://github.com/SP9TKO/radioberry-buildroot/issues/8) | ➕ In progress |
-| [02_2: piHPSDR reception #9](https://github.com/SP9TKO/radioberry-buildroot/issues/9) | ❌ Planned |
-| [02_3: Second SDR application #10](https://github.com/SP9TKO/radioberry-buildroot/issues/10) | 🔴 Blocked |
-| [02_4: Performance measurements #11](https://github.com/SP9TKO/radioberry-buildroot/issues/11) | ❌ Planned |
-| [02_5: Confirm the display, power supplies and receive antenna #2](https://github.com/SP9TKO/radioberry-buildroot/issues/2) | ❌ Planned |
+| Task | Depends on | Blocks | Status |
+|---|---|---|---|
+| [02_1: RadioBerry service #8](https://github.com/SP9TKO/radioberry-buildroot/issues/8) | [01_5](https://github.com/SP9TKO/radioberry-buildroot/issues/7) ✔️ | [02_2](https://github.com/SP9TKO/radioberry-buildroot/issues/9), [02_3](https://github.com/SP9TKO/radioberry-buildroot/issues/10) | ➕ In progress |
+| [02_2: piHPSDR reception #9](https://github.com/SP9TKO/radioberry-buildroot/issues/9) | [02_1](https://github.com/SP9TKO/radioberry-buildroot/issues/8), [02_5](https://github.com/SP9TKO/radioberry-buildroot/issues/2) | [02_4](https://github.com/SP9TKO/radioberry-buildroot/issues/11) | ❌ Planned |
+| [02_3: Second SDR application #10](https://github.com/SP9TKO/radioberry-buildroot/issues/10) | [02_1](https://github.com/SP9TKO/radioberry-buildroot/issues/8), [02_5](https://github.com/SP9TKO/radioberry-buildroot/issues/2), [Blockers](#blockers) | [02_4](https://github.com/SP9TKO/radioberry-buildroot/issues/11) | 🔴 Blocked |
+| [02_4: Performance measurements #11](https://github.com/SP9TKO/radioberry-buildroot/issues/11) | [02_2](https://github.com/SP9TKO/radioberry-buildroot/issues/9), [02_3](https://github.com/SP9TKO/radioberry-buildroot/issues/10) | None | ❌ Planned |
+| [02_5: Confirm the display, power supplies and receive antenna #2](https://github.com/SP9TKO/radioberry-buildroot/issues/2) | None. Follow-up to [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) | [02_2](https://github.com/SP9TKO/radioberry-buildroot/issues/9), [02_3](https://github.com/SP9TKO/radioberry-buildroot/issues/10) | ❌ Planned |
 
 For **02_1**, the service was tested locally on Pi 5. The radio device was opened and an HPSDR discovery reply was received. Automatic startup after a reboot still needs to be checked on the board. The service has not yet been tested on Pi 4.
 
