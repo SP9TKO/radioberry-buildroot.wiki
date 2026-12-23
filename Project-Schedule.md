@@ -23,7 +23,7 @@ All tasks are assigned to **Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9T
 
 The Sprint 1 changes were saved in commit [6477cb0](https://github.com/SP9TKO/radioberry-buildroot/commit/6477cb02870e0aabfcabbcb62a26d50d329ba791). Both images were built in Docker. Boot, SSH access and FPGA activation were verified on both boards. The hardware checks still open in [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) are listed under [02_5](https://github.com/SP9TKO/radioberry-buildroot/issues/2).
 
-### Student Issues
+### Issues
 
 | Task | Depends on | Blocks | Status |
 |---|---|---|---|
@@ -32,14 +32,6 @@ The Sprint 1 changes were saved in commit [6477cb0](https://github.com/SP9TKO/ra
 | [01_3: Buildroot configurations #5](https://github.com/SP9TKO/radioberry-buildroot/issues/5) | 01_1 | 01_4 | ✔️ |
 | [01_4: Boot and SSH #6](https://github.com/SP9TKO/radioberry-buildroot/issues/6) | 01_2, 01_3 | 01_5 | ✔️ |
 | [01_5: RadioBerry integration #7](https://github.com/SP9TKO/radioberry-buildroot/issues/7) | 01_4 | 02_1 | ✔️ |
-
-### Definition of Done (DoD)
-
-- <a name="01_1"></a>**01_1** — RAM, FPGA type, USB audio devices and software versions are recorded. Driver support and both SDR applications are reviewed.
-- <a name="01_2"></a>**01_2** — Each image is built with one command. A checksum, kernel version and build log are saved.
-- <a name="01_3"></a>**01_3** — Both configurations are saved in the repository and verified with `./tests/check.sh`.
-- <a name="01_4"></a>**01_4** — Both images are booted on the matching Pi. SSH login over Ethernet is verified and the boot logs are saved.
-- <a name="01_5"></a>**01_5** — The driver, gateware and [device tree overlay](https://github.com/SP9TKO/radioberry-buildroot/wiki/Project-Overview#device-tree-overlays) are installed for each Pi. The device `/dev/radioberry` and FPGA activation are verified.
 
 ## Sprint 2 — Radio reception
 
