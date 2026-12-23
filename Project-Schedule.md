@@ -17,11 +17,11 @@ All tasks are assigned to **Taras Kuchynskyy** ([SP9TKO](https://github.com/SP9T
 
 ### Blockers
 
-- [02_3](#02_3) — The [Fortran library required by SDRberry](https://github.com/paulh002/sdrberry/blob/dc93f16e988fcfdac898d993b2165f196c30cd9b/CMakeLists.txt#L15-L35) is missing from the toolchain. The [direct RadioBerry plug-in](https://github.com/paulh002/SoapyRadioberry) is also incompatible with the Pi 4 driver. Access through the radio service will be checked.
+- [02_3](https://github.com/SP9TKO/radioberry-buildroot/issues/10) — The [Fortran library required by SDRberry](https://github.com/paulh002/sdrberry/blob/dc93f16e988fcfdac898d993b2165f196c30cd9b/CMakeLists.txt#L15-L35) is missing from the toolchain. The [direct RadioBerry plug-in](https://github.com/paulh002/SoapyRadioberry) is also incompatible with the Pi 4 driver. Access through the radio service will be checked.
 
 ## Sprint 1 — Build the system
 
-The Sprint 1 changes were saved in commit [6477cb0](https://github.com/SP9TKO/radioberry-buildroot/commit/6477cb02870e0aabfcabbcb62a26d50d329ba791). Both images were built in Docker. Boot, SSH access and FPGA activation were verified on both boards. The hardware checks still open in [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) are listed under [02_5](#02_5).
+The Sprint 1 changes were saved in commit [6477cb0](https://github.com/SP9TKO/radioberry-buildroot/commit/6477cb02870e0aabfcabbcb62a26d50d329ba791). Both images were built in Docker. Boot, SSH access and FPGA activation were verified on both boards. The hardware checks still open in [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) are listed under [02_5](https://github.com/SP9TKO/radioberry-buildroot/issues/2).
 
 ### Student Issues
 
