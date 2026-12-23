@@ -25,13 +25,13 @@ The Sprint 1 changes were saved in commit [6477cb0](https://github.com/SP9TKO/ra
 
 ### Student Issues
 
-| Task | Work | Depends on | Blocks | Status |
-| --- | --- | --- | --- | --- |
-| [01_1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) | Hardware and software review | None | [01_2](#01_2), [01_3](#01_3) | ✔️ |
-| [01_2](#01_2) | Docker build with Linux 6.18.66 | [01_1](#01_1) | [01_4](#01_4) | ✔️ |
-| [01_3](#01_3) | Buildroot configurations for Pi 4 and Pi 5 | [01_1](#01_1) | [01_4](#01_4) | ✔️ |
-| [01_4](#01_4) | Boot and SSH tests on both boards | [01_2](#01_2), [01_3](#01_3) | [01_5](#01_5) | ✔️ |
-| [01_5](#01_5) | RadioBerry driver, gateware and overlay | [01_4](#01_4) | [02_1](#02_1) | ✔️ |
+| Task | Depends on | Blocks | Status |
+|---|---|---|---|
+| [01_1: Review hardware and software #1](https://github.com/SP9TKO/radioberry-buildroot/issues/1) | None | 01_2, 01_3 | ✔️ |
+| [01_2: Docker build #4](https://github.com/SP9TKO/radioberry-buildroot/issues/4) | 01_1 | 01_4 | ✔️ |
+| [01_3: Buildroot configurations #5](https://github.com/SP9TKO/radioberry-buildroot/issues/5) | 01_1 | 01_4 | ✔️ |
+| [01_4: Boot and SSH #6](https://github.com/SP9TKO/radioberry-buildroot/issues/6) | 01_2, 01_3 | 01_5 | ✔️ |
+| [01_5: RadioBerry integration #7](https://github.com/SP9TKO/radioberry-buildroot/issues/7) | 01_4 | 02_1 | ✔️ |
 
 ### Definition of Done (DoD)
 
